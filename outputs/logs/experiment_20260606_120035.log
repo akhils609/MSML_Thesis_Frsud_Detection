@@ -1,0 +1,216 @@
+2026-06-06 12:00:35,129 - fraud_detection - INFO - Starting Full Experiment Pipeline
+2026-06-06 12:00:35,129 - fraud_detection - INFO - ============================================================
+2026-06-06 12:00:35,129 - fraud_detection - INFO - ============================================================
+2026-06-06 12:00:35,129 - fraud_detection - INFO - STEP 1: Data Loading and Preprocessing
+2026-06-06 12:00:35,129 - fraud_detection - INFO - ============================================================
+2026-06-06 12:00:35,129 - fraud_detection - INFO - Loading dataset from: data/raw/paysim dataset.csv
+2026-06-06 12:00:38,449 - fraud_detection - INFO - Dataset loaded: 6362620 rows, 11 columns
+2026-06-06 12:00:38,554 - fraud_detection - INFO - Dataset Summary:
+2026-06-06 12:00:38,554 - fraud_detection - INFO -   Total Transactions: 6362620
+2026-06-06 12:00:38,554 - fraud_detection - INFO -   Fraudulent Transactions: 8213
+2026-06-06 12:00:38,554 - fraud_detection - INFO -   Legitimate Transactions: 6354407
+2026-06-06 12:00:38,554 - fraud_detection - INFO -   Fraud Percentage (%): 0.1291
+2026-06-06 12:00:38,554 - fraud_detection - INFO -   Number of Features: 11
+2026-06-06 12:00:38,554 - fraud_detection - INFO -   Transaction Types: 5
+2026-06-06 12:00:43,482 - fraud_detection - INFO - Dropped columns: ['nameOrig', 'nameDest', 'isFlaggedFraud']
+2026-06-06 12:00:43,965 - fraud_detection - INFO - Encoded 'type': ['CASH_IN', 'CASH_OUT', 'DEBIT', 'PAYMENT', 'TRANSFER']
+2026-06-06 12:00:44,009 - fraud_detection - INFO - Engineered features: balance_change_orig, balance_change_dest, error_balance_orig, error_balance_dest
+2026-06-06 12:00:44,010 - fraud_detection - INFO - Preprocessed dataset shape: (6362620, 12)
+2026-06-06 12:00:45,037 - fraud_detection - INFO - Train set: 5090096 samples | Test set: 1272524 samples
+2026-06-06 12:00:45,039 - fraud_detection - INFO - Train fraud ratio: 0.0013 | Test fraud ratio: 0.0013
+2026-06-06 12:01:18,529 - fraud_detection - INFO - Saved processed data to: data/processed
+2026-06-06 12:01:18,607 - fraud_detection - INFO - Loading dataset from: data/raw/paysim dataset.csv
+2026-06-06 12:01:21,792 - fraud_detection - INFO - Dataset loaded: 6362620 rows, 11 columns
+2026-06-06 12:01:24,463 - fraud_detection - INFO - EDA complete. Figures saved.
+2026-06-06 12:01:24,464 - fraud_detection - INFO - ============================================================
+2026-06-06 12:01:24,464 - fraud_detection - INFO - STEP 3: Applying Data Balancing Techniques
+2026-06-06 12:01:24,464 - fraud_detection - INFO - ============================================================
+2026-06-06 12:01:24,464 - fraud_detection - INFO - Baseline (no balancing) prepared.
+2026-06-06 12:01:24,464 - fraud_detection - INFO - 
+--- SMOTE ---
+2026-06-06 12:01:24,464 - fraud_detection - INFO - Applying SMOTE...
+2026-06-06 12:01:24,473 - fraud_detection - INFO -   Before SMOTE - Class distribution: {0: 5083526, 1: 6570}
+2026-06-06 12:01:25,623 - fraud_detection - INFO -   After SMOTE - Class distribution: {0: 5083526, 1: 5083526}
+2026-06-06 12:01:25,623 - fraud_detection - INFO -   Synthetic samples generated: 5076956
+2026-06-06 12:02:17,425 - fraud_detection - INFO - 
+--- GAN ---
+2026-06-06 12:02:17,425 - fraud_detection - INFO - Applying GAN-based oversampling...
+2026-06-06 12:02:17,436 - fraud_detection - INFO -   Before GAN - Class distribution: {0: 5083526, 1: 6570}
+2026-06-06 12:02:17,445 - fraud_detection - INFO -   Training GAN on 6570 fraud samples...
+2026-06-06 12:02:17,445 - fraud_detection - INFO -   Need to generate 5076956 synthetic fraud samples
+2026-06-06 12:02:17,445 - fraud_detection - INFO - Training GAN on device: cpu
+2026-06-06 12:02:27,832 - fraud_detection - INFO -   GAN Epoch [50/300] D_loss: 0.2660 G_loss: 2.9054
+2026-06-06 12:02:35,413 - fraud_detection - INFO -   GAN Epoch [100/300] D_loss: 0.2304 G_loss: 2.9459
+2026-06-06 12:02:42,295 - fraud_detection - INFO -   GAN Epoch [150/300] D_loss: 0.2181 G_loss: 3.0471
+2026-06-06 12:02:49,166 - fraud_detection - INFO -   GAN Epoch [200/300] D_loss: 0.2120 G_loss: 3.0681
+2026-06-06 12:02:56,075 - fraud_detection - INFO -   GAN Epoch [250/300] D_loss: 0.2073 G_loss: 3.0727
+2026-06-06 12:03:03,071 - fraud_detection - INFO -   GAN Epoch [300/300] D_loss: 0.2014 G_loss: 3.1593
+2026-06-06 12:03:21,676 - fraud_detection - INFO -   After GAN - Class distribution: {0: 5083526, 1: 5083526}
+2026-06-06 12:04:15,116 - fraud_detection - INFO - 
+--- CTGAN ---
+2026-06-06 12:04:15,116 - fraud_detection - INFO - Applying CTGAN-based oversampling...
+2026-06-06 12:04:15,126 - fraud_detection - INFO -   Before CTGAN - Class distribution: {0: 5083526, 1: 6570}
+2026-06-06 12:04:15,140 - fraud_detection - INFO -   Training CTGAN on 6570 fraud samples...
+2026-06-06 12:04:15,140 - fraud_detection - INFO -   Need to generate 5076956 synthetic fraud samples
+2026-06-06 12:04:15,548 - fraud_detection - INFO -   Fitting CTGAN model...
+2026-06-06 12:04:15,556 - rdt.transformers.null - INFO - Guidance: There are no missing values in column step. Extra column not created.
+2026-06-06 12:04:15,981 - rdt.transformers.null - INFO - Guidance: There are no missing values in column type. Extra column not created.
+2026-06-06 12:04:15,990 - rdt.transformers.null - INFO - Guidance: There are no missing values in column amount. Extra column not created.
+2026-06-06 12:04:16,135 - rdt.transformers.null - INFO - Guidance: There are no missing values in column oldbalanceOrg. Extra column not created.
+2026-06-06 12:04:16,276 - rdt.transformers.null - INFO - Guidance: There are no missing values in column newbalanceOrig. Extra column not created.
+2026-06-06 12:04:16,412 - rdt.transformers.null - INFO - Guidance: There are no missing values in column oldbalanceDest. Extra column not created.
+2026-06-06 12:04:16,553 - rdt.transformers.null - INFO - Guidance: There are no missing values in column newbalanceDest. Extra column not created.
+2026-06-06 12:04:16,695 - rdt.transformers.null - INFO - Guidance: There are no missing values in column balance_change_orig. Extra column not created.
+2026-06-06 12:04:16,838 - rdt.transformers.null - INFO - Guidance: There are no missing values in column balance_change_dest. Extra column not created.
+2026-06-06 12:04:16,985 - rdt.transformers.null - INFO - Guidance: There are no missing values in column error_balance_orig. Extra column not created.
+2026-06-06 12:04:17,029 - rdt.transformers.null - INFO - Guidance: There are no missing values in column error_balance_dest. Extra column not created.
+2026-06-06 12:05:58,915 - fraud_detection - INFO -   Generating 5076956 synthetic samples...
+2026-06-06 12:07:05,609 - fraud_detection - INFO -   After CTGAN - Class distribution: {0: 5083526, 1: 5083526}
+2026-06-06 12:07:59,227 - fraud_detection - INFO - ============================================================
+2026-06-06 12:07:59,227 - fraud_detection - INFO - STEP 4: Model Training
+2026-06-06 12:07:59,227 - fraud_detection - INFO - ============================================================
+2026-06-06 12:07:59,227 - fraud_detection - INFO - 
+============================================================
+2026-06-06 12:07:59,227 - fraud_detection - INFO - Training models with balancing technique: Baseline
+2026-06-06 12:07:59,227 - fraud_detection - INFO - Training set size: 5090096 | Features: 11
+2026-06-06 12:07:59,227 - fraud_detection - INFO - ============================================================
+2026-06-06 12:07:59,227 - fraud_detection - INFO - 
+  Training: Logistic Regression (Baseline)
+2026-06-06 12:08:00,691 - fraud_detection - INFO -   Completed Logistic Regression in 1.43s
+2026-06-06 12:08:00,692 - fraud_detection - INFO - 
+  Training: Random Forest (Baseline)
+2026-06-06 12:10:51,354 - fraud_detection - INFO -   Completed Random Forest in 169.65s
+2026-06-06 12:10:51,449 - fraud_detection - INFO - 
+  Training: XGBoost (Baseline)
+2026-06-06 12:10:56,114 - fraud_detection - INFO -   Completed XGBoost in 4.16s
+2026-06-06 12:10:56,116 - fraud_detection - INFO - 
+  Training: Neural Network (Baseline)
+2026-06-06 12:13:52,867 - fraud_detection - INFO -   NN Epoch [10/50] Loss: 0.0023
+2026-06-06 12:16:49,008 - fraud_detection - INFO -   NN Epoch [20/50] Loss: 0.0022
+2026-06-06 12:19:48,636 - fraud_detection - INFO -   NN Epoch [30/50] Loss: 0.0021
+2026-06-06 12:22:49,296 - fraud_detection - INFO -   NN Epoch [40/50] Loss: 0.0021
+2026-06-06 12:25:50,471 - fraud_detection - INFO -   NN Epoch [50/50] Loss: 0.0020
+2026-06-06 12:25:50,598 - fraud_detection - INFO -   Completed Neural Network in 894.48s
+2026-06-06 12:25:50,601 - fraud_detection - INFO - 
+============================================================
+2026-06-06 12:25:50,601 - fraud_detection - INFO - Training models with balancing technique: SMOTE
+2026-06-06 12:25:50,602 - fraud_detection - INFO - Training set size: 10167052 | Features: 11
+2026-06-06 12:25:50,602 - fraud_detection - INFO - ============================================================
+2026-06-06 12:25:50,602 - fraud_detection - INFO - 
+  Training: Logistic Regression (SMOTE)
+2026-06-06 12:25:57,299 - fraud_detection - INFO -   Completed Logistic Regression in 6.68s
+2026-06-06 12:25:57,300 - fraud_detection - INFO - 
+  Training: Random Forest (SMOTE)
+2026-06-06 12:31:06,829 - fraud_detection - INFO -   Completed Random Forest in 308.33s
+2026-06-06 12:31:06,865 - fraud_detection - INFO - 
+  Training: XGBoost (SMOTE)
+2026-06-06 12:31:17,826 - fraud_detection - INFO -   Completed XGBoost in 10.35s
+2026-06-06 12:31:17,828 - fraud_detection - INFO - 
+  Training: Neural Network (SMOTE)
+2026-06-06 12:37:22,101 - fraud_detection - INFO -   NN Epoch [10/50] Loss: 0.0327
+2026-06-06 12:43:33,630 - fraud_detection - INFO -   NN Epoch [20/50] Loss: 0.0297
+2026-06-06 12:49:45,579 - fraud_detection - INFO -   NN Epoch [30/50] Loss: 0.0262
+2026-06-06 12:56:05,987 - fraud_detection - INFO -   NN Epoch [40/50] Loss: 0.0235
+2026-06-06 13:02:14,197 - fraud_detection - INFO -   NN Epoch [50/50] Loss: 0.0219
+2026-06-06 13:02:14,306 - fraud_detection - INFO -   Completed Neural Network in 1856.48s
+2026-06-06 13:02:14,310 - fraud_detection - INFO - 
+============================================================
+2026-06-06 13:02:14,310 - fraud_detection - INFO - Training models with balancing technique: GAN
+2026-06-06 13:02:14,310 - fraud_detection - INFO - Training set size: 10167052 | Features: 11
+2026-06-06 13:02:14,310 - fraud_detection - INFO - ============================================================
+2026-06-06 13:02:14,311 - fraud_detection - INFO - 
+  Training: Logistic Regression (GAN)
+2026-06-06 13:02:22,372 - fraud_detection - INFO -   Completed Logistic Regression in 8.04s
+2026-06-06 13:02:22,374 - fraud_detection - INFO - 
+  Training: Random Forest (GAN)
+2026-06-06 13:11:54,974 - fraud_detection - INFO -   Completed Random Forest in 571.26s
+2026-06-06 13:11:55,012 - fraud_detection - INFO - 
+  Training: XGBoost (GAN)
+2026-06-06 13:12:04,470 - fraud_detection - INFO -   Completed XGBoost in 8.92s
+2026-06-06 13:12:04,471 - fraud_detection - INFO - 
+  Training: Neural Network (GAN)
+2026-06-06 13:18:38,326 - fraud_detection - INFO -   NN Epoch [10/50] Loss: 0.0124
+2026-06-06 13:24:51,070 - fraud_detection - INFO -   NN Epoch [20/50] Loss: 0.0097
+2026-06-06 13:31:04,370 - fraud_detection - INFO -   NN Epoch [30/50] Loss: 0.0083
+2026-06-06 13:37:08,978 - fraud_detection - INFO -   NN Epoch [40/50] Loss: 0.0072
+2026-06-06 13:43:27,762 - fraud_detection - INFO -   NN Epoch [50/50] Loss: 0.0060
+2026-06-06 13:43:27,888 - fraud_detection - INFO -   Completed Neural Network in 1883.42s
+2026-06-06 13:43:27,892 - fraud_detection - INFO - 
+============================================================
+2026-06-06 13:43:27,892 - fraud_detection - INFO - Training models with balancing technique: CTGAN
+2026-06-06 13:43:27,892 - fraud_detection - INFO - Training set size: 10167052 | Features: 11
+2026-06-06 13:43:27,892 - fraud_detection - INFO - ============================================================
+2026-06-06 13:43:27,892 - fraud_detection - INFO - 
+  Training: Logistic Regression (CTGAN)
+2026-06-06 13:43:38,868 - fraud_detection - INFO -   Completed Logistic Regression in 10.96s
+2026-06-06 13:43:38,870 - fraud_detection - INFO - 
+  Training: Random Forest (CTGAN)
+2026-06-06 13:53:56,064 - fraud_detection - INFO -   Completed Random Forest in 615.68s
+2026-06-06 13:53:56,100 - fraud_detection - INFO - 
+  Training: XGBoost (CTGAN)
+2026-06-06 13:54:06,305 - fraud_detection - INFO -   Completed XGBoost in 9.62s
+2026-06-06 13:54:06,306 - fraud_detection - INFO - 
+  Training: Neural Network (CTGAN)
+2026-06-06 14:00:21,118 - fraud_detection - INFO -   NN Epoch [10/50] Loss: 0.0074
+2026-06-06 14:06:37,889 - fraud_detection - INFO -   NN Epoch [20/50] Loss: 0.0063
+2026-06-06 14:13:01,045 - fraud_detection - INFO -   NN Epoch [30/50] Loss: 0.0057
+2026-06-06 14:19:20,240 - fraud_detection - INFO -   NN Epoch [40/50] Loss: 0.0054
+2026-06-06 14:25:41,201 - fraud_detection - INFO -   NN Epoch [50/50] Loss: 0.0052
+2026-06-06 14:25:41,341 - fraud_detection - INFO -   Completed Neural Network in 1895.04s
+2026-06-06 14:25:41,345 - fraud_detection - INFO - ============================================================
+2026-06-06 14:25:41,345 - fraud_detection - INFO - STEP 5: Model Evaluation
+2026-06-06 14:25:41,345 - fraud_detection - INFO - ============================================================
+2026-06-06 14:25:42,222 - fraud_detection - INFO -   Baseline | Logistic Regression: P=0.8838 R=0.4492 F1=0.5956 AUC=0.9526745538355468
+2026-06-06 14:25:42,855 - fraud_detection - INFO -   Baseline | Random Forest: P=1.0000 R=0.9976 F1=0.9988 AUC=0.9995842638399243
+2026-06-06 14:25:43,643 - fraud_detection - INFO -   Baseline | XGBoost: P=0.9599 R=0.9477 F1=0.9538 AUC=0.9998413295597954
+2026-06-06 14:25:44,415 - fraud_detection - INFO -   Baseline | Neural Network: P=0.9981 R=0.6452 F1=0.7837 AUC=0.9990825202296407
+2026-06-06 14:25:45,239 - fraud_detection - INFO -   SMOTE | Logistic Regression: P=0.0305 R=0.8904 F1=0.0590 AUC=0.9792995739571791
+2026-06-06 14:25:45,848 - fraud_detection - INFO -   SMOTE | Random Forest: P=0.9469 R=0.9976 F1=0.9715 AUC=0.99983349237134
+2026-06-06 14:25:46,621 - fraud_detection - INFO -   SMOTE | XGBoost: P=0.7079 R=0.9957 F1=0.8275 AUC=0.9996647970634437
+2026-06-06 14:25:47,385 - fraud_detection - INFO -   SMOTE | Neural Network: P=0.9710 R=0.6531 F1=0.7809 AUC=0.9802496981832372
+2026-06-06 14:25:48,208 - fraud_detection - INFO -   GAN | Logistic Regression: P=0.0180 R=0.7145 F1=0.0351 AUC=0.925340589869192
+2026-06-06 14:25:48,953 - fraud_detection - INFO -   GAN | Random Forest: P=0.9598 R=0.9890 F1=0.9742 AUC=0.9993901757923971
+2026-06-06 14:25:49,718 - fraud_detection - INFO -   GAN | XGBoost: P=0.9699 R=0.9799 F1=0.9749 AUC=0.9999187134447295
+2026-06-06 14:25:50,501 - fraud_detection - INFO -   GAN | Neural Network: P=0.0341 R=0.6896 F1=0.0650 AUC=0.982689167422696
+2026-06-06 14:25:51,302 - fraud_detection - INFO -   CTGAN | Logistic Regression: P=0.0619 R=0.8314 F1=0.1153 AUC=0.982967869999008
+2026-06-06 14:25:52,068 - fraud_detection - INFO -   CTGAN | Random Forest: P=0.9949 R=0.9483 F1=0.9710 AUC=0.9994194149299672
+2026-06-06 14:25:52,825 - fraud_detection - INFO -   CTGAN | XGBoost: P=0.9772 R=0.9909 F1=0.9840 AUC=0.9997970374362534
+2026-06-06 14:25:53,582 - fraud_detection - INFO -   CTGAN | Neural Network: P=0.9519 R=0.6987 F1=0.8059 AUC=0.9989140715624638
+2026-06-06 14:25:53,584 - fraud_detection - INFO - 
+Results saved to outputs/tables/evaluation_results.csv
+2026-06-06 14:26:09,711 - fraud_detection - INFO - ============================================================
+2026-06-06 14:26:09,711 - fraud_detection - INFO - STEP 6: Comparative Analysis
+2026-06-06 14:26:09,711 - fraud_detection - INFO - ============================================================
+2026-06-06 14:26:10,654 - fraud_detection - INFO - 
+Summary by Technique:
+2026-06-06 14:26:10,657 - fraud_detection - INFO - 
+           Precision  Recall  F1-Score  ROC-AUC  Training Time (s)
+Technique                                                         
+Baseline      0.9605  0.7599    0.8330   0.9878            1069.72
+CTGAN         0.7465  0.8673    0.7190   0.9953            2531.30
+GAN           0.4955  0.8433    0.5123   0.9768            2471.64
+SMOTE         0.6641  0.8842    0.6597   0.9898            2181.84
+2026-06-06 14:26:10,657 - fraud_detection - INFO - 
+Summary by Model:
+2026-06-06 14:26:10,658 - fraud_detection - INFO - 
+                     Precision  Recall  F1-Score  ROC-AUC  Training Time (s)
+Model                                                                       
+Logistic Regression     0.2486  0.7214    0.2013   0.9601             6.7775
+Neural Network          0.7388  0.6716    0.6089   0.9902          1632.3550
+Random Forest           0.9754  0.9831    0.9789   0.9996           416.2300
+XGBoost                 0.9037  0.9785    0.9350   0.9998             8.2625
+2026-06-06 14:26:10,658 - fraud_detection - INFO -   Best Precision: Baseline + Random Forest = 1.0000
+2026-06-06 14:26:10,658 - fraud_detection - INFO -   Best Recall: Baseline + Random Forest = 0.9976
+2026-06-06 14:26:10,658 - fraud_detection - INFO -   Best F1-Score: Baseline + Random Forest = 0.9988
+2026-06-06 14:26:10,658 - fraud_detection - INFO -   Best ROC-AUC: GAN + XGBoost = 0.9999
+2026-06-06 14:26:10,659 - fraud_detection - INFO - 
+Comparative analysis complete.
+2026-06-06 14:26:10,662 - fraud_detection - INFO - 
+Improvement analysis saved to outputs/tables/improvement_over_baseline.csv
+2026-06-06 14:26:10,662 - fraud_detection - INFO - 
+============================================================
+2026-06-06 14:26:10,662 - fraud_detection - INFO - EXPERIMENT COMPLETE
+2026-06-06 14:26:10,662 - fraud_detection - INFO - ============================================================
+2026-06-06 14:26:10,662 - fraud_detection - INFO - Results saved to: outputs/tables
+2026-06-06 14:26:10,662 - fraud_detection - INFO - Figures saved to: outputs/figures
+2026-06-06 14:26:10,662 - fraud_detection - INFO - Models saved to: outputs/models

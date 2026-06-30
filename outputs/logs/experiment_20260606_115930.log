@@ -1,0 +1,6 @@
+2026-06-06 11:59:30,199 - fraud_detection - INFO - Starting Full Experiment Pipeline
+2026-06-06 11:59:30,199 - fraud_detection - INFO - ============================================================
+2026-06-06 11:59:30,199 - fraud_detection - INFO - ============================================================
+2026-06-06 11:59:30,199 - fraud_detection - INFO - STEP 1: Data Loading and Preprocessing
+2026-06-06 11:59:30,199 - fraud_detection - INFO - ============================================================
+2026-06-06 11:59:30,199 - fraud_detection - INFO - Loading dataset from: data/raw/PS_20174392719_1491204439457_log.csv

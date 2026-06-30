@@ -1,0 +1,5 @@
+Model,Precision,Recall,F1-Score,ROC-AUC,Training Time (s)
+Logistic Regression,0.2486,0.7214,0.2013,0.9601,6.86
+Neural Network,0.7388,0.6716,0.6089,0.9902,1621.585
+Random Forest,0.9754,0.9831,0.9789,0.9996,428.39
+XGBoost,0.9037,0.9785,0.935,0.9998,8.465

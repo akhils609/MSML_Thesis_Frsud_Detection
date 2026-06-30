@@ -1,0 +1,5 @@
+Metric,Technique,Model,Score
+Precision,Baseline,Random Forest,1.0
+Recall,Baseline,Random Forest,0.9975654290931223
+F1-Score,Baseline,Random Forest,0.9987812309567337
+ROC-AUC,GAN,XGBoost,0.9999187134447295

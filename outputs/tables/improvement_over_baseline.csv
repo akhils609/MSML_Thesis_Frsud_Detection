@@ -1,0 +1,49 @@
+Technique,Model,Metric,Baseline,Technique Score,Improvement (%)
+SMOTE,Logistic Regression,Precision,0.8838,0.0305,-96.55
+SMOTE,Logistic Regression,Recall,0.4492,0.8904,98.24
+SMOTE,Logistic Regression,F1-Score,0.5956,0.059,-90.09
+SMOTE,Logistic Regression,ROC-AUC,0.9527,0.9793,2.79
+SMOTE,Random Forest,Precision,1.0,0.9469,-5.31
+SMOTE,Random Forest,Recall,0.9976,0.9976,0.0
+SMOTE,Random Forest,F1-Score,0.9988,0.9715,-2.73
+SMOTE,Random Forest,ROC-AUC,0.9996,0.9998,0.02
+SMOTE,XGBoost,Precision,0.9599,0.7079,-26.25
+SMOTE,XGBoost,Recall,0.9477,0.9957,5.07
+SMOTE,XGBoost,F1-Score,0.9538,0.8275,-13.24
+SMOTE,XGBoost,ROC-AUC,0.9998,0.9997,-0.02
+SMOTE,Neural Network,Precision,0.9981,0.971,-2.71
+SMOTE,Neural Network,Recall,0.6452,0.6531,1.23
+SMOTE,Neural Network,F1-Score,0.7837,0.7809,-0.36
+SMOTE,Neural Network,ROC-AUC,0.9991,0.9802,-1.89
+GAN,Logistic Regression,Precision,0.8838,0.018,-97.96
+GAN,Logistic Regression,Recall,0.4492,0.7145,59.08
+GAN,Logistic Regression,F1-Score,0.5956,0.0351,-94.11
+GAN,Logistic Regression,ROC-AUC,0.9527,0.9253,-2.87
+GAN,Random Forest,Precision,1.0,0.9598,-4.02
+GAN,Random Forest,Recall,0.9976,0.989,-0.85
+GAN,Random Forest,F1-Score,0.9988,0.9742,-2.46
+GAN,Random Forest,ROC-AUC,0.9996,0.9994,-0.02
+GAN,XGBoost,Precision,0.9599,0.9699,1.04
+GAN,XGBoost,Recall,0.9477,0.9799,3.4
+GAN,XGBoost,F1-Score,0.9538,0.9749,2.21
+GAN,XGBoost,ROC-AUC,0.9998,0.9999,0.01
+GAN,Neural Network,Precision,0.9981,0.0341,-96.58
+GAN,Neural Network,Recall,0.6452,0.6896,6.89
+GAN,Neural Network,F1-Score,0.7837,0.065,-91.71
+GAN,Neural Network,ROC-AUC,0.9991,0.9827,-1.64
+CTGAN,Logistic Regression,Precision,0.8838,0.0619,-92.99
+CTGAN,Logistic Regression,Recall,0.4492,0.8314,85.09
+CTGAN,Logistic Regression,F1-Score,0.5956,0.1153,-80.65
+CTGAN,Logistic Regression,ROC-AUC,0.9527,0.983,3.18
+CTGAN,Random Forest,Precision,1.0,0.9949,-0.51
+CTGAN,Random Forest,Recall,0.9976,0.9483,-4.94
+CTGAN,Random Forest,F1-Score,0.9988,0.971,-2.78
+CTGAN,Random Forest,ROC-AUC,0.9996,0.9994,-0.02
+CTGAN,XGBoost,Precision,0.9599,0.9772,1.8
+CTGAN,XGBoost,Recall,0.9477,0.9909,4.56
+CTGAN,XGBoost,F1-Score,0.9538,0.984,3.17
+CTGAN,XGBoost,ROC-AUC,0.9998,0.9998,-0.0
+CTGAN,Neural Network,Precision,0.9981,0.9519,-4.63
+CTGAN,Neural Network,Recall,0.6452,0.6987,8.3
+CTGAN,Neural Network,F1-Score,0.7837,0.8059,2.83
+CTGAN,Neural Network,ROC-AUC,0.9991,0.9989,-0.02
